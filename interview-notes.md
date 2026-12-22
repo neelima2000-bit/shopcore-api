@@ -50,3 +50,24 @@ In a static list in memory — like a whiteboard. It works while the app runs, b
 
 **What is Scalar?**
 Scalar is a pretty page built from my OpenAPI menu (/openapi/v1.json). It lists every endpoint and lets me click, fill a form, and send test requests in the browser. It runs only in Development, so real visitors never see it.
+
+
+## Day 4 — 22 Dec 2026
+
+**What is EF Core?**
+EF Core is an ORM — a translator between my C# and the database's SQL. I write C# (classes, LINQ), EF Core turns it into SQL commands and turns rows back into objects.
+
+**What is a DbContext?**
+DbContext is the door to my database in code. My AppDbContext has a DbSet<Product>, which represents the Products table. I register it with AddDbContext and the controller receives it by dependency injection — I never create it myself.
+
+**What is a migration?**
+A migration is a versioned recipe for changing the database layout (create table, add column). `dotnet ef migrations add` writes the recipe from my model; `dotnet ef database update` applies it. Migrations go to GitHub so any computer can rebuild the same database.
+
+**Why is a database better than a static list?**
+A static list lives in memory and dies when the app stops. A database writes to disk, so data survives restarts, and many app copies can share it. SQLite is one file locally; Azure SQL is the same idea in the cloud.
+
+**Why are my controller methods async?**
+Database calls take time. Async with await lets the server serve other requests while one query is in flight, instead of freezing a thread waiting. SaveChangesAsync writes my Add/Remove changes to the database.
+
+**What are table, row, and column?**
+Table = one page (Products). Row = one record (one product). Column = one kind of information (Name, Price). My Product class maps to the table; each object maps to a row.

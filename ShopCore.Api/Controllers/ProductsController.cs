@@ -1,34 +1,26 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using ShopCore.Api.Data;
 using ShopCore.Api.Models;
 
 namespace ShopCore.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ProductsController : ControllerBase
+public class ProductsController(AppDbContext db) : ControllerBase
 {
-    // "static" = one shared basket for the whole shop today.
-    // Day 4 replaces this basket with a real database notebook.
-    private static readonly List<Product> Products = new()
-    {
-        new Product { Id = 1, Name = "Pen", Price = 20 },
-        new Product { Id = 2, Name = "Book", Price = 150 }
-    };
-
-    private static int _nextId = 3;
-
-    // GET /api/products — show all
+    // GET /api/products — show all, cheapest Id first
     [HttpGet]
-    public ActionResult<List<Product>> GetAll()
+    public async Task<ActionResult<List<Product>>> GetAll()
     {
-        return Ok(Products);
+        return Ok(await db.Products.OrderBy(p => p.Id).ToListAsync());
     }
 
     // GET /api/products/1 — show one
     [HttpGet("{id}")]
-    public ActionResult<Product> GetById(int id)
+    public async Task<ActionResult<Product>> GetById(int id)
     {
-        var product = Products.FirstOrDefault(p => p.Id == id);
+        var product = await db.Products.FindAsync(id);
         if (product is null)
         {
             return NotFound();
@@ -36,30 +28,27 @@ public class ProductsController : ControllerBase
         return Ok(product);
     }
 
-    // POST /api/products — add one
+    // POST /api/products — add one; the database assigns the Id
     [HttpPost]
-    public ActionResult<Product> Create(Product input)
+    public async Task<ActionResult<Product>> Create(Product input)
     {
-        var product = new Product
-        {
-            Id = _nextId++,
-            Name = input.Name,
-            Price = input.Price
-        };
-        Products.Add(product);
+        var product = new Product { Name = input.Name, Price = input.Price };
+        db.Products.Add(product);
+        await db.SaveChangesAsync();
         return CreatedAtAction(nameof(GetById), new { id = product.Id }, product);
     }
 
     // DELETE /api/products/1 — delete one
     [HttpDelete("{id}")]
-    public IActionResult Delete(int id)
+    public async Task<IActionResult> Delete(int id)
     {
-        var product = Products.FirstOrDefault(p => p.Id == id);
+        var product = await db.Products.FindAsync(id);
         if (product is null)
         {
             return NotFound();
         }
-        Products.Remove(product);
+        db.Products.Remove(product);
+        await db.SaveChangesAsync();
         return NoContent();
     }
 }
