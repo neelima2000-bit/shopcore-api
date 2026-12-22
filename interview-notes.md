@@ -33,3 +33,20 @@ Async means: do not stand and wait. Start the work, do other work, come back whe
 
 **Why do classes go at the bottom of my practice file?**
 My practice file uses top-level statements: doing lines first. C# requires type declarations (classes) after them. Class first gives error CS8803 — it only means "wrong order".
+
+## Day 3 — 22 Dec 2026
+
+**What is a controller?**
+A controller is a waiter for one counter of my shop. My ProductsController is the waiter at the /api/products counter. Each method inside it is one job the waiter can do.
+
+**What is an endpoint?**
+An endpoint is one job at one address, like GET /api/products/1 (show product 1) or POST /api/products (add a product). The address plus the verb (GET/POST/DELETE) together name the job.
+
+**What do 200, 201, 204, 400, and 404 mean?**
+200 = "Here you go!" (OK). 201 = "Made it!" (Created, after adding). 204 = "Done, nothing to show back" (after delete). 400 = "I did not understand your order" (Bad Request). 404 = "We do not have that" (Not Found).
+
+**Where do my products live today, and what is the catch?**
+In a static list in memory — like a whiteboard. It works while the app runs, but stopping the app erases it. Tomorrow (Day 4) I replace the whiteboard with a database notebook so products stay saved.
+
+**What is Scalar?**
+Scalar is a pretty page built from my OpenAPI menu (/openapi/v1.json). It lists every endpoint and lets me click, fill a form, and send test requests in the browser. It runs only in Development, so real visitors never see it.
