@@ -71,3 +71,10 @@ Database calls take time. Async with await lets the server serve other requests 
 
 **What are table, row, and column?**
 Table = one page (Products). Row = one record (one product). Column = one kind of information (Name, Price). My Product class maps to the table; each object maps to a row.
+
+## Day 5 — 27 Dec 2026: DTOs, validation, pagination
+
+- DTO (Data Transfer Object) is the form the customer fills. CreateProductRequest has only Name and Price, so customers cannot send or change the Id. ProductResponse is what the shop shows back.
+- Validation rules sit on the DTO: [Required] and [StringLength] for Name, [Range] for Price. With [ApiController], bad input automatically returns 400 before my code runs.
+- Pagination shows one page at a time using Skip and Take: Skip((page - 1) * pageSize).Take(pageSize). I clamp pageSize to maximum 50 so nobody asks for everything at once.
+- Interview line: "I never expose my database entity directly. I use request and response DTOs, validate with data annotations, and paginate list endpoints."
