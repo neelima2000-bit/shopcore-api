@@ -78,3 +78,16 @@ Table = one page (Products). Row = one record (one product). Column = one kind o
 - Validation rules sit on the DTO: [Required] and [StringLength] for Name, [Range] for Price. With [ApiController], bad input automatically returns 400 before my code runs.
 - Pagination shows one page at a time using Skip and Take: Skip((page - 1) * pageSize).Take(pageSize). I clamp pageSize to maximum 50 so nobody asks for everything at once.
 - Interview line: "I never expose my database entity directly. I use request and response DTOs, validate with data annotations, and paginate list endpoints."
+
+## Day 6 — 29 Dec 2026: JWT login locks
+
+- Authentication means proving who I am.
+- Authorization means deciding what I am allowed to do.
+- JWT is a signed token given after login.
+- The client sends it as Authorization: Bearer token.
+- [Authorize] protects POST and DELETE in my API.
+- Without a token, the API returns 401.
+- GET stays public for everyone.
+- The secret signing key stays in user-secrets locally.
+- In Azure, the secret key will stay in Key Vault.
+- Interview line: "I secured write endpoints with JWT bearer authentication and kept read endpoints public."

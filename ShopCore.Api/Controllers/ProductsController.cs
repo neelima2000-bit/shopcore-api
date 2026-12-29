@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ShopCore.Api.Data;
@@ -42,7 +43,7 @@ public class ProductsController(AppDbContext db) : ControllerBase
     }
 
     // POST /api/products — form is checked before this runs
-    [HttpPost]
+   [Authorize] [HttpPost]
     public async Task<ActionResult<ProductResponse>> Create(CreateProductRequest input)
     {
         var product = new Product { Name = input.Name.Trim(), Price = input.Price };
@@ -54,7 +55,7 @@ public class ProductsController(AppDbContext db) : ControllerBase
     }
 
     // DELETE /api/products/1 — delete one
-    [HttpDelete("{id}")]
+    [Authorize][HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
         var product = await db.Products.FindAsync(id);
